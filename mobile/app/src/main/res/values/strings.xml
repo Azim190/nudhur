@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nudhur</string>
+    <string name="title_dashboard">Nudhur Dashboard</string>
+    <string name="subtitle_dashboard">Civil Defense Visit Alert System</string>
+    <string name="upcoming_inspections">Upcoming Inspections</string>
+    <string name="findings_title">Safety Violations</string>
+    <string name="sync_status_connected">Connected - Sync Active</string>
+    <string name="sync_status_disconnected">Offline - Local Room Cache</string>
+    <string name="btn_log_finding">Log Safety Violation</string>
+    <string name="license_expiring_soon">License Expiry warning</string>
+    <string name="primary_officer">Primary Officer</string>
+    <string name="backup_officer">Backup Officer</string>
+    <string name="critical">CRITICAL</string>
+    <string name="medium">MEDIUM</string>
+    <string name="minor">MINOR</string>
+</resources>

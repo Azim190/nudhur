@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">نُذُر</string>
+    <string name="title_dashboard">لوحة تحكم نُذُر</string>
+    <string name="subtitle_dashboard">نظام التنبيه لزيارات الدفاع المدني</string>
+    <string name="upcoming_inspections">زيارات مجدولة قريبة</string>
+    <string name="findings_title">مخالفات وملاحظات مسجلة</string>
+    <string name="sync_status_connected">متصل - المزامنة نشطة</string>
+    <string name="sync_status_disconnected">غير متصل - ذاكرة Room المحلية</string>
+    <string name="btn_log_finding">تسجيل مخالفة سلامة</string>
+    <string name="license_expiring_soon">تنبيه انتهاء الرخصة</string>
+    <string name="primary_officer">المسؤول الأساسي</string>
+    <string name="backup_officer">المسؤول الاحتياطي</string>
+    <string name="critical">حرجة جداً</string>
+    <string name="medium">متوسطة</string>
+    <string name="minor">إرشادية</string>
+</resources>
