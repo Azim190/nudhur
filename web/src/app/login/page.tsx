@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import MashrabiyaGrid from '@/components/MashrabiyaGrid';
 import { ShieldCheck, Lock, Mail, ChevronRight, RefreshCw } from 'lucide-react';
+import { API_URL } from '@/config';
 
 export default function Login() {
   const { t, locale, dir } = useLanguage();
@@ -26,7 +27,7 @@ export default function Login() {
     setError('');
 
     try {
-      const res = await fetch('http://localhost:3001/api/auth/login', {
+      const res = await fetch(`${API_URL}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
@@ -55,7 +56,7 @@ export default function Login() {
     setError('');
 
     try {
-      const res = await fetch('http://localhost:3001/api/auth/verify-2fa', {
+      const res = await fetch(`${API_URL}/api/auth/verify-2fa`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ otpToken, code: otpCode }),

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import NavigationLayout from '@/components/NavigationLayout';
 import { useLanguage } from '@/context/LanguageContext';
 import { ShieldAlert, Plus, Calendar, User, Eye, CheckCircle, RefreshCw } from 'lucide-react';
+import { API_URL } from '@/config';
 
 export default function Findings() {
   const { t, locale } = useLanguage();
@@ -27,7 +28,7 @@ export default function Findings() {
       const headers = { 'Authorization': `Bearer ${token}` };
 
       // 1. Fetch visits
-      const visitsResRaw = await fetch('http://localhost:3001/api/visits', { headers });
+      const visitsResRaw = await fetch(`${API_URL}/api/visits`, { headers });
       if (visitsResRaw.status === 401) {
         localStorage.removeItem('access_token');
         window.location.href = '/login';
@@ -48,7 +49,7 @@ export default function Findings() {
       }
 
       // 2. Fetch staff/officers
-      const staffResRaw = await fetch('http://localhost:3001/api/auth/users', { headers });
+      const staffResRaw = await fetch(`${API_URL}/api/auth/users`, { headers });
       if (staffResRaw.status === 401) {
         localStorage.removeItem('access_token');
         window.location.href = '/login';
@@ -84,7 +85,7 @@ export default function Findings() {
     setLoading(true);
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch('http://localhost:3001/api/visits/findings', {
+      const res = await fetch(`${API_URL}/api/visits/findings`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.status === 401) {
@@ -132,7 +133,7 @@ export default function Findings() {
 
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch('http://localhost:3001/api/visits/findings', {
+      const res = await fetch(`${API_URL}/api/visits/findings`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -177,7 +178,7 @@ export default function Findings() {
     
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch(`http://localhost:3001/api/visits/findings/${id}/status`, {
+      const res = await fetch(`${API_URL}/api/visits/findings/${id}/status`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

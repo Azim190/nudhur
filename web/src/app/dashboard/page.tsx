@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import NavigationLayout from '@/components/NavigationLayout';
 import { useLanguage } from '@/context/LanguageContext';
 import { Calendar, ShieldAlert, FileText, CheckCircle, TrendingUp, AlertTriangle, User, History } from 'lucide-react';
+import { API_URL } from '@/config';
 
 export default function Dashboard() {
   const { t, locale } = useLanguage();
@@ -43,7 +44,7 @@ export default function Dashboard() {
       let hasData = false;
 
       try {
-        const visitsRes = await fetch('http://localhost:3001/api/visits', { headers }).then(r => r.json());
+        const visitsRes = await fetch(`${API_URL}/api/visits`, { headers }).then(r => r.json());
         if (visitsRes && (visitsRes.statusCode === 401 || visitsRes.message === 'Unauthorized' || visitsRes.error === 'Unauthorized')) {
           localStorage.removeItem('access_token');
           window.location.href = '/login';
@@ -58,7 +59,7 @@ export default function Dashboard() {
           // Fetch branches to calculate expiring licenses
           let expiringCount = 1;
           try {
-            const branchesRes = await fetch('http://localhost:3001/api/branches', { headers }).then(r => r.json());
+            const branchesRes = await fetch(`${API_URL}/api/branches`, { headers }).then(r => r.json());
             if (Array.isArray(branchesRes)) {
               const now = new Date();
               const limit = new Date();
@@ -76,7 +77,7 @@ export default function Dashboard() {
           let overdueCount = 0;
           let complianceRate = '100%';
           try {
-            const findingsRes = await fetch('http://localhost:3001/api/visits/findings', { headers }).then(r => r.json());
+            const findingsRes = await fetch(`${API_URL}/api/visits/findings`, { headers }).then(r => r.json());
             if (Array.isArray(findingsRes)) {
               overdueCount = findingsRes.filter((f: any) => 
                 (f.status === 'OPEN' || f.status === 'IN_PROGRESS') && 
@@ -142,7 +143,7 @@ export default function Dashboard() {
 
       // Fetch audit logs
       try {
-        const logsRes = await fetch('http://localhost:3001/api/audit', { headers }).then(r => r.json());
+        const logsRes = await fetch(`${API_URL}/api/audit`, { headers }).then(r => r.json());
         if (Array.isArray(logsRes)) {
           setRecentLogs(logsRes.slice(0, 3).map((l: any) => ({
             id: l.id,

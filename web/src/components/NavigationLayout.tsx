@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import { LayoutDashboard, Building2, CalendarRange, ShieldAlert, FileText, Settings, LogOut, Globe, UserCheck } from 'lucide-react';
+import { API_URL } from '@/config';
 
 export const NavigationLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { t, locale, toggleLanguage, dir } = useLanguage();
@@ -84,7 +85,7 @@ export const NavigationLayout: React.FC<{ children: React.ReactNode }> = ({ chil
         const token = localStorage.getItem('access_token');
         if (!token) return;
         const headers = { 'Authorization': `Bearer ${token}` };
-        const res = await fetch('http://localhost:3001/api/visits', { headers });
+        const res = await fetch(`${API_URL}/api/visits`, { headers });
         const visits = await res.json();
         
         if (Array.isArray(visits)) {
@@ -110,7 +111,7 @@ export const NavigationLayout: React.FC<{ children: React.ReactNode }> = ({ chil
               });
 
               // Dispatch backend triggers to push email/SMS/Mobile notifications
-              fetch('http://localhost:3001/api/visits/check-alerts', {
+              fetch(`${API_URL}/api/visits/check-alerts`, {
                 method: 'POST',
                 headers
               }).catch(() => null);

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import NavigationLayout from '@/components/NavigationLayout';
 import { useLanguage } from '@/context/LanguageContext';
 import { Building2, Plus, MapPin, Shield, Calendar, RefreshCw } from 'lucide-react';
+import { API_URL } from '@/config';
 
 export default function Branches() {
   const { t, locale } = useLanguage();
@@ -28,7 +29,7 @@ export default function Branches() {
   const fetchOfficers = async () => {
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch('http://localhost:3001/api/auth/users', {
+      const res = await fetch(`${API_URL}/api/auth/users`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
@@ -59,7 +60,7 @@ export default function Branches() {
     setLoading(true);
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch('http://localhost:3001/api/branches', {
+      const res = await fetch(`${API_URL}/api/branches`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
@@ -107,7 +108,7 @@ export default function Branches() {
 
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch('http://localhost:3001/api/branches', {
+      const res = await fetch(`${API_URL}/api/branches`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

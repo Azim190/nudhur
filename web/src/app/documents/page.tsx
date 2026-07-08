@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import NavigationLayout from '@/components/NavigationLayout';
 import { useLanguage } from '@/context/LanguageContext';
 import { FileText, Plus, Calendar, Download, Building, RefreshCw } from 'lucide-react';
+import { API_URL } from '@/config';
 
 export default function Documents() {
   const { t, locale } = useLanguage();
@@ -22,7 +23,7 @@ export default function Documents() {
   const fetchBranches = async () => {
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch('http://localhost:3001/api/branches', {
+      const res = await fetch(`${API_URL}/api/branches`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
@@ -47,7 +48,7 @@ export default function Documents() {
     setLoading(true);
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch('http://localhost:3001/api/visits/documents', {
+      const res = await fetch(`${API_URL}/api/visits/documents`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
@@ -90,7 +91,7 @@ export default function Documents() {
 
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch('http://localhost:3001/api/visits/documents', {
+      const res = await fetch(`${API_URL}/api/visits/documents`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

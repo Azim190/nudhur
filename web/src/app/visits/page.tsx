@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import NavigationLayout from '@/components/NavigationLayout';
 import { useLanguage } from '@/context/LanguageContext';
 import { CalendarRange, Plus, Calendar, Clock, Info, CheckCircle, RefreshCw, Edit3, Trash2 } from 'lucide-react';
+import { API_URL } from '@/config';
 
 export default function Visits() {
   const { t, locale } = useLanguage();
@@ -25,7 +26,7 @@ export default function Visits() {
   const fetchBranches = async () => {
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch('http://localhost:3001/api/branches', {
+      const res = await fetch(`${API_URL}/api/branches`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
@@ -50,7 +51,7 @@ export default function Visits() {
     setLoading(true);
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch('http://localhost:3001/api/visits', {
+      const res = await fetch(`${API_URL}/api/visits`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await res.json();
@@ -105,7 +106,7 @@ export default function Visits() {
     if (!confirm('Are you sure you want to delete this visit? / هل أنت متأكد من حذف هذه الزيارة؟')) return;
     try {
       const token = localStorage.getItem('access_token');
-      const res = await fetch(`http://localhost:3001/api/visits/${id}`, {
+      const res = await fetch(`${API_URL}/api/visits/${id}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -123,8 +124,8 @@ export default function Visits() {
     try {
       const token = localStorage.getItem('access_token');
       const url = isEditing
-        ? `http://localhost:3001/api/visits/${editingVisitId}`
-        : 'http://localhost:3001/api/visits';
+        ? `${API_URL}/api/visits/${editingVisitId}`
+        : `${API_URL}/api/visits`;
       const method = isEditing ? 'PUT' : 'POST';
 
       const res = await fetch(url, {

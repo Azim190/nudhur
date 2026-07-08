@@ -1,0 +1,35 @@
+services:
+  # NestJS Backend API Service
+  - type: web
+    name: nudhur-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install && npm run build && npm run prisma:generate
+    startCommand: npx prisma db push && npm run start:prod
+    envVars:
+      - key: PORT
+        value: 3001
+      - key: DATABASE_URL
+        value: file:/data/dev.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+    disk:
+      name: sqlite-data
+      mountPath: /data
+      sizeGB: 1
+
+  # Next.js Web Frontend Service
+  - type: web
+    name: nudhur-web
+    runtime: node
+    rootDir: web
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: NEXT_PUBLIC_API_URL
+        sync: false
+        placeholder: Enter the public URL of the nudhur-backend service (e.g. https://nudhur-backend.onrender.com)
