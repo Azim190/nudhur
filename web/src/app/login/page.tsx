@@ -7,7 +7,7 @@ import MashrabiyaGrid from '@/components/MashrabiyaGrid';
 import { ShieldCheck, Lock, Mail, ChevronRight, RefreshCw } from 'lucide-react';
 
 export default function Login() {
-  const { t, locale } = useLanguage();
+  const { t, locale, dir } = useLanguage();
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -117,9 +117,13 @@ export default function Login() {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   placeholder="admin@mumtazpro.com"
-                  className="w-full bg-brand-alabaster/40 border border-brand-teal/20 px-4 py-3 text-sm focus:outline-none focus:border-brand-teal focus:bg-white text-brand-teal transition-all duration-300"
+                  className={`w-full bg-brand-alabaster/40 border border-brand-teal/20 py-3 text-sm focus:outline-none focus:border-brand-teal focus:bg-white text-brand-teal transition-all duration-300 ${
+                    dir === 'rtl' ? 'pl-10 pr-4' : 'pr-10 pl-4'
+                  }`}
                 />
-                <Mail className="absolute right-3 top-3 w-4 h-4 text-brand-teal/40" />
+                <Mail className={`absolute top-3 w-4 h-4 text-brand-teal/40 ${
+                  dir === 'rtl' ? 'left-3' : 'right-3'
+                }`} />
               </div>
             </div>
 
@@ -134,9 +138,13 @@ export default function Login() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   placeholder="••••••••"
-                  className="w-full bg-brand-alabaster/40 border border-brand-teal/20 px-4 py-3 text-sm focus:outline-none focus:border-brand-teal focus:bg-white text-brand-teal transition-all duration-300"
+                  className={`w-full bg-brand-alabaster/40 border border-brand-teal/20 py-3 text-sm focus:outline-none focus:border-brand-teal focus:bg-white text-brand-teal transition-all duration-300 ${
+                    dir === 'rtl' ? 'pl-10 pr-4' : 'pr-10 pl-4'
+                  }`}
                 />
-                <Lock className="absolute right-3 top-3 w-4 h-4 text-brand-teal/40" />
+                <Lock className={`absolute top-3 w-4 h-4 text-brand-teal/40 ${
+                  dir === 'rtl' ? 'left-3' : 'right-3'
+                }`} />
               </div>
             </div>
 
